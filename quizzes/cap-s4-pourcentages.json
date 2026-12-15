@@ -1,0 +1,154 @@
+{
+ "id": "cap-s4-pourcentages",
+ "titre": "Augmenter ou réduire un prix",
+ "classe": "CAP AAGA",
+ "seance": "Séance 4",
+ "accroche": "Le juste prix, au pourcent près",
+ "base": 8,
+ "questions": [
+  {
+   "t": "Le repas des familles coûte 10 €. Son prix augmente de 5 %. Le montant de l'augmentation est :",
+   "p": [
+    "0,50 €",
+    "5 €",
+    "15 €",
+    "10,50 €"
+   ],
+   "ok": "A",
+   "calc": "10 × 5 ÷ 100 = 0,50 €",
+   "piege": "5 € : confondre 5 % et 5 €."
+  },
+  {
+   "t": "Après cette augmentation de 5 %, le repas à 10 € coûte :",
+   "p": [
+    "15 €",
+    "10,05 €",
+    "10,50 €",
+    "9,50 €"
+   ],
+   "ok": "C",
+   "calc": "10 + 0,50 = 10,50 €",
+   "piege": "15 € : ajouter 5 € au lieu de 5 %."
+  },
+  {
+   "t": "Un fauteuil coûte 300 €. Le magasin fait une réduction de 20 %. Le montant de la réduction est :",
+   "p": [
+    "20 €",
+    "60 €",
+    "240 €",
+    "280 €"
+   ],
+   "ok": "B",
+   "calc": "300 × 20 ÷ 100 = 60 €",
+   "piege": "240 € : c'est le prix payé, pas la réduction."
+  },
+  {
+   "t": "Avec cette réduction de 20 %, on paie le fauteuil à 300 € :",
+   "p": [
+    "60 €",
+    "280 €",
+    "360 €",
+    "240 €"
+   ],
+   "ok": "D",
+   "calc": "300 - 60 = 240 €",
+   "piege": "60 € : donner la réduction au lieu du prix payé."
+  },
+  {
+   "t": "Augmenter un prix de 4 % revient à le multiplier par :",
+   "p": [
+    "4",
+    "0,04",
+    "1,04",
+    "1,4"
+   ],
+   "ok": "C",
+   "calc": "100 % + 4 % = 104 %, soit 1,04",
+   "piege": "1,4 : cela ferait une hausse de 40 %."
+  },
+  {
+   "t": "Réduire un prix de 15 % revient à le multiplier par :",
+   "p": [
+    "0,15",
+    "0,85",
+    "1,15",
+    "85"
+   ],
+   "ok": "B",
+   "calc": "100 % - 15 % = 85 %, soit 0,85",
+   "piege": "0,15 : on garderait seulement 15 % du prix."
+  },
+  {
+   "t": "Une boîte de gants coûte 6 €. Son prix augmente de 10 %. Quel calcul donne le nouveau prix ?",
+   "p": [
+    "6 × 1,1",
+    "6 × 0,1",
+    "6 + 10",
+    "6 × 10"
+   ],
+   "ok": "A",
+   "calc": "6 × 1,1 = 6,60 €",
+   "piege": "6 × 0,1 : ce calcul donne seulement l'augmentation."
+  },
+  {
+   "t": "Un déambulateur à 80 € est vendu avec une réduction de 25 %. On le multiplie par 0,75. Il coûte alors :",
+   "p": [
+    "20 €",
+    "75 €",
+    "105 €",
+    "60 €"
+   ],
+   "ok": "D",
+   "calc": "80 × 0,75 = 60 €",
+   "piege": "20 € : c'est le montant de la réduction."
+  },
+  {
+   "t": "Un prix est multiplié par 1,2. Il s'agit :",
+   "p": [
+    "d'une réduction de 20 %",
+    "d'une augmentation de 20 %",
+    "d'une augmentation de 1,2 %",
+    "d'une réduction de 80 %"
+   ],
+   "ok": "B",
+   "calc": "1,2 = 120 % : le prix gagne 20 %",
+   "piege": "1,2 % : lire le coefficient comme un pourcentage."
+  },
+  {
+   "t": "Un prix est multiplié par 0,9. Il s'agit :",
+   "p": [
+    "d'une augmentation de 9 %",
+    "d'une réduction de 90 %",
+    "d'une réduction de 10 %",
+    "d'une augmentation de 90 %"
+   ],
+   "ok": "C",
+   "calc": "0,9 = 90 % : le prix perd 10 %",
+   "piege": "Réduction de 90 % : on garde 90 %, on ne perd pas 90 %."
+  },
+  {
+   "t": "Un produit d'entretien coûte 50 €. Son prix augmente de 10 %. Il coûte alors :",
+   "p": [
+    "60 €",
+    "50,10 €",
+    "45 €",
+    "55 €"
+   ],
+   "ok": "D",
+   "calc": "50 × 1,1 = 55 €",
+   "piege": "60 € : ajouter 10 € au lieu de 10 %."
+  },
+  {
+   "t": "Ensuite, ce produit à 55 € baisse de 10 %. Son prix final est :",
+   "p": [
+    "49,50 €",
+    "50 €",
+    "45 €",
+    "55 €"
+   ],
+   "ok": "A",
+   "calc": "55 × 0,9 = 49,50 €",
+   "piege": "50 € : + 10 % puis - 10 % ne ramène pas au prix de départ."
+  }
+ ]
+}

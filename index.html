@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz en classe</title>
+<meta name="description" content="Quiz projetés en classe, avec feuilles de réponse à imprimer : les élèves répondent sur papier.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='25,8 46,44 4,44' fill='%23FF3B30'/%3E%3Cpolygon points='75,4 96,25 75,46 54,25' fill='%23007AFF'/%3E%3Ccircle cx='25' cy='75' r='21' fill='%23FFCC00'/%3E%3Crect x='55' y='55' width='40' height='40' rx='4' fill='%2334C759'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" } }
+</script>
+</head>
+<body>
+<nav class="barre" id="barre">
+  <div class="barre-dedans">
+    <a class="marque" href="#/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="25,8 46,44 4,44" fill="#FF3B30"/><polygon points="75,4 96,25 75,46 54,25" fill="#007AFF"/><circle cx="25" cy="75" r="21" fill="#FFCC00"/><rect x="55" y="55" width="40" height="40" rx="4" fill="#34C759"/></svg>
+      Quiz en classe
+    </a>
+    <div class="barre-liens" id="barre-liens"></div>
+  </div>
+</nav>
+<nav class="sousbarre" id="sousbarre" hidden></nav>
+<main id="vue"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
