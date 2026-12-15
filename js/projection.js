@@ -1,6 +1,7 @@
 // Projection d'un quiz en classe : déroulé, chrono, correction, et scène 3D (three.js).
 // Les élèves répondent sur papier ; seul l'ordinateur de l'enseignant affiche ce mode.
 import { LETTRES, FORMES, esc as echapper, typo } from "./app.js";
+import { rendre } from "./riche.js";
 const esc = s => echapper(typo(s));
 
 const COULEURS = { A: "#FF453A", B: "#0A84FF", C: "#FFD60A", D: "#30D158" };
@@ -13,7 +14,7 @@ export function lancerProjection(q, quitter) {
   racine.id = "projection";
   racine.innerHTML = `
     <canvas aria-hidden="true"></canvas>
-    <div class="pj">
+    <div class="pj" role="main" aria-label="Projection du quiz">
       <div class="pj-haut"><button class="quitter" data-quitter>Quitter la projection</button>
         <div class="pj-nav" data-nav hidden>
           <button data-a="prec" aria-label="Question précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -36,7 +37,7 @@ export function lancerProjection(q, quitter) {
         <div class="ancre"></div>
       </section>
       <section class="pj-ecran pj-question" data-ecran="question">
-        <h2 class="pj-enonce" data-enonce></h2>
+        <div class="pj-tete-q"><p class="pj-num" data-num></p><div class="pj-enonce" data-enonce></div></div>
         <div class="pj-milieu">
           <div class="pj-gauche">
             <div class="anneau" data-anneau><svg viewBox="0 0 100 100"><circle class="fond" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45" style="stroke-dasharray:${TOUR}"/></svg><b data-secondes></b></div>
@@ -92,19 +93,20 @@ export function lancerProjection(q, quitter) {
       montrer("question");
       $("[data-ecran=question]").classList.toggle("revele", e.revele);
       progres(e.k);
-      $("[data-enonce]").textContent = typo(x.t);
-      $("[data-enonce]").className = "pj-enonce" + (x.t.length > 220 ? " tres-long" : x.t.length > 130 ? " long" : "");
-      const plusLongue = Math.max(...x.p.map(p => p.length));
-      $("[data-reps]").className = "pj-reps" + (plusLongue > 70 ? " tres-long" : plusLongue > 38 ? " long" : "");
+      $("[data-num]").innerHTML = e.revele ? `Correction de la question ${e.k + 1}` : `Question ${e.k + 1} <span>sur ${q.questions.length}</span>`;
+      $("[data-enonce]").innerHTML = rendre(x.t);
+      $("[data-reps]").className = "pj-reps n" + x.p.length;
       $("[data-reps]").innerHTML = x.p.map((p, j) => {
         const L = LETTRES[j];
-        return `<div class="pj-rep ${L} ${L === x.ok ? "juste" : "faux"}" style="--k:${j}">${FORMES[L]}<span class="lettre">${L}</span><span>${esc(p)}</span></div>`;
+        return `<div class="pj-rep ${L} ${L === x.ok ? "juste" : "faux"}" style="--k:${j}">${FORMES[L]}<span class="lettre">${L}</span><div class="pj-rep-texte">${rendre(p, { colorer: false })}</div></div>`;
       }).join("");
-      $("[data-explication]").innerHTML = (x.calc ? `<div class="calcul">${esc(x.calc)}</div>` : `<div class="calcul">Réponse ${x.ok}</div>`) +
-        (x.piege ? `<div class="piege"><b>Erreur à éviter.</b> ${esc(x.piege)}</div>` : "");
+      $("[data-explication]").innerHTML = (x.calc ? `<div class="calcul">${rendre(x.calc)}</div>` : `<div class="calcul">Réponse ${x.ok}</div>`) +
+        (x.piege ? `<div class="piege"><b>Erreur à éviter.</b> ${rendre(x.piege)}</div>` : "");
+      ajusterTextes();
       const sec = $("[data-ecran=question]");
       sec.classList.remove("entree");
       if (!e.revele) { void sec.offsetWidth; sec.classList.add("entree"); }
+      scene.nombre(x.p.length);
       if (e.revele) { scene.reveler(x.ok); carillon(); } else { scene.question(); lancer(); }
       $("[data-a=pause]").hidden = e.revele;
     } else if (e.type === "pause") {
@@ -118,6 +120,32 @@ export function lancerProjection(q, quitter) {
     requestAnimationFrame(() => scene.ancrer());
   }
 
+  // Réduit la taille du texte jusqu'à ce que l'énoncé, les réponses et la correction tiennent à l'écran.
+  function ajusterTextes() {
+    const vh = innerHeight / 100;
+    const reduire = (els, depart, mini, deborde) => {
+      let t = depart;
+      els.forEach(el => el.style.fontSize = t * vh + "px");
+      while (t > mini && els.some(deborde)) { t -= .2; els.forEach(el => el.style.fontSize = t * vh + "px"); }
+    };
+    // Débordement réel : en hauteur, ou une formule ou un bloc de code plus large que sa place.
+    // (On ne regarde pas scrollWidth : la couche d'accessibilité de KaTeX le fausse.)
+    // La hauteur permise est le max-height de l'élément (ou la hauteur de son parent) : une fraction
+    // qui dépasse légèrement de sa ligne n'est pas un débordement.
+    const permise = el => { const m = parseFloat(getComputedStyle(el).maxHeight); return Number.isFinite(m) && !/%$/.test(getComputedStyle(el).maxHeight) ? m : el.parentElement.clientHeight; };
+    const deborde = el => {
+      if (el.scrollHeight > permise(el) + 1) return true;
+      const droite = el.getBoundingClientRect().right + 1;
+      return [...el.querySelectorAll(".katex-html, .r-bloc code, .r-code")].some(x => x.getBoundingClientRect().right > droite);
+    };
+    const en = $("[data-enonce]");
+    reduire([en], 5.2, 2.2, deborde);
+    const tuiles = [...racine.querySelectorAll(".pj-rep-texte")];
+    reduire(tuiles, 3.7, 1.6, deborde);
+    const ex = $("[data-explication]");
+    if (ex.offsetParent) reduire([ex], 2.6, 1.2, deborde);
+  }
+  addEventListener("resize", ajusterTextes);
   function lancer() {
     reste = reglages.duree; enPause = false; dessiner();
     minuterie = setInterval(() => {
@@ -201,7 +229,7 @@ export function lancerProjection(q, quitter) {
   requestAnimationFrame(() => scene.ancrer());
 
   return function nettoyer() {
-    arreter(); clearInterval(compte); document.removeEventListener("keydown", clavier);
+    arreter(); clearInterval(compte); document.removeEventListener("keydown", clavier); removeEventListener("resize", ajusterTextes);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     document.body.classList.remove("projection");
     // Fondu de sortie, puis on libère la scène 3D.
@@ -213,7 +241,7 @@ export function lancerProjection(q, quitter) {
 /* ---------- Scène 3D ---------- */
 // Sans WebGL ou si three.js ne se charge pas, ces fonctions ne font rien : le quiz reste utilisable.
 function scene3D(canvas, calme) {
-  const api = { accueil() {}, question() {}, reveler() {}, secouer() {}, rassembler() {}, fond() {}, ancrer() {}, detruire() { arret = true; } };
+  const api = { accueil() {}, question() {}, reveler() {}, secouer() {}, rassembler() {}, fond() {}, ancrer() {}, nombre() {}, detruire() { arret = true; } };
   let arret = false;
   // On vérifie d'abord que WebGL existe : sans lui, pas de 3D et aucun message d'erreur.
   const essai = document.createElement("canvas");
@@ -269,11 +297,13 @@ function scene3D(canvas, calme) {
       }
       placer();
     }
+    let nb = 4;
     function placer() {
       const d = taille * .27;
       heros.forEach(m => {
         const u = m.userData, col = u.j % 2, lig = Math.floor(u.j / 2);
         u.opacite = 1;
+        if ((etat === "question" || etat === "revele") && u.j >= nb) { u.cible.set(centre.x, centre.y - taille * 1.4, -2); u.echCible = taille * .05; u.opacite = 0; return; }
         if (etat === "revele") {
           if (u.L === juste) { u.cible.copy(centre); u.echCible = taille * .34; u.vitesse = 5; }
           else { u.cible.set(centre.x + (col ? 1 : -1) * d * 1.6, centre.y - taille * 1.4, -2); u.echCible = taille * .08; u.opacite = 0; }
@@ -282,7 +312,9 @@ function scene3D(canvas, calme) {
         } else if (etat === "fond") {
           u.cible.set((u.j - 1.5) * 6, -12, -10); u.echCible = .5; u.opacite = 0;
         } else {
-          u.cible.set(centre.x + (col ? d : -d), centre.y + (lig ? -d : d), 0);
+          if (etat === "question" && nb === 2) u.cible.set(centre.x + (col ? d : -d), centre.y, 0);
+          else if (etat === "question" && nb === 3) u.cible.set(centre.x + (u.j - 1) * d * 1.25, centre.y + (u.j === 1 ? d * .5 : -d * .3), 0);
+          else u.cible.set(centre.x + (col ? d : -d), centre.y + (lig ? -d : d), 0);
           u.echCible = taille * (etat === "accueil" ? .2 : .16);
         }
       });
@@ -298,7 +330,7 @@ function scene3D(canvas, calme) {
       geoP.attributes.position.needsUpdate = true; vieGerbe = 1.6;
     }
     Object.assign(api, {
-      accueil() { etat = "accueil"; placer(); }, question() { etat = "question"; placer(); },
+      accueil() { etat = "accueil"; placer(); }, question() { etat = "question"; placer(); }, nombre(n) { nb = n; },
       reveler(L) { etat = "revele"; juste = L; placer(); setTimeout(() => exploser(L), 350); },
       secouer() { heros.forEach(m => m.userData.secousse = .7); },
       rassembler() { etat = "rassembler"; placer(); }, fond() { etat = "fond"; placer(); }, ancrer,
