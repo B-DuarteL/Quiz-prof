@@ -1,0 +1,284 @@
+{
+ "id": "nsi-ch4-matrices-bilan",
+ "titre": "Bilan du chapitre 4 : matrices",
+ "classe": "Première NSI",
+ "seance": "Chapitre 4",
+ "accroche": "Matrices : où en êtes-vous ?",
+ "base": 0,
+ "questions": [
+  {
+   "t": "Avec `M = [[1, 2, 3], [4, 5, 6]]`, que vaut `M[1][0]` ?",
+   "p": [
+    "`4`",
+    "`2`",
+    "`1`",
+    "Une erreur"
+   ],
+   "ok": "A",
+   "calc": "`M[1]` est la ligne `[4, 5, 6]`, puis l'indice `0` donne `4`.",
+   "piege": "`2` : lire `M[1][0]` comme « colonne 1, ligne 0 ».",
+   "coef": 1,
+   "tags": [
+    "Matrices en Python"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Avec `M = [[1, 2, 3], [4, 5, 6]]`, que valent `len(M)` et `len(M[0])` ?",
+   "p": [
+    "`2` et `3`",
+    "`3` et `2`",
+    "`6` et `3`",
+    "`2` et `2`"
+   ],
+   "ok": "A",
+   "calc": "`len(M)` compte les lignes, `len(M[0])` les colonnes de la première ligne.",
+   "piege": "`3` et `2` : inverser lignes et colonnes.",
+   "coef": 1,
+   "tags": [
+    "Matrices en Python"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Que contient `M` après ces deux instructions ?\n```python\nM = [[0] * 3] * 2\nM[0][1] = 5\n```",
+   "p": [
+    "`[[0, 5, 0], [0, 5, 0]]`",
+    "`[[0, 5, 0], [0, 0, 0]]`",
+    "`[[5, 5, 5], [0, 0, 0]]`",
+    "Une erreur"
+   ],
+   "ok": "A",
+   "calc": "`* 2` recopie deux fois la même référence : les deux lignes sont une seule liste.",
+   "piege": "`[[0, 5, 0], [0, 0, 0]]` : croire que les deux lignes sont indépendantes.",
+   "coef": 1,
+   "tags": [
+    "Matrices en Python"
+   ],
+   "duo": true
+  },
+  {
+   "t": "Quelle instruction crée une copie de `M` qu'on peut modifier sans toucher à `M` ?",
+   "p": [
+    "`N = M`",
+    "`N = M[:]`",
+    "`N = [ligne[:] for ligne in M]`",
+    "`N = list(M)`"
+   ],
+   "ok": "C",
+   "calc": "Il faut copier chaque ligne : `M[:]` et `list(M)` ne copient que la liste des références.",
+   "piege": "`N = M[:]` : une copie superficielle, les lignes restent partagées.",
+   "coef": 1,
+   "tags": [
+    "Matrices en Python"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Que vaut le produit scalaire $u \\cdot v$ pour $u = (1, 2, 3)$ et $v = (4, 0, -1)$ ?",
+   "p": [
+    "$1$",
+    "$5$",
+    "$9$",
+    "$(4, 0, -3)$"
+   ],
+   "ok": "A",
+   "calc": "$1 \\times 4 + 2 \\times 0 + 3 \\times (-1) = 1$",
+   "piege": "$(4, 0, -3)$ : le produit scalaire est un nombre, pas un vecteur.",
+   "coef": 1,
+   "tags": [
+    "Vecteurs et sommes"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Échanger les deux sommes : $\\displaystyle\\sum_{i=1}^{n} \\sum_{j=1}^{i} a_{i,j} = \\;?$",
+   "p": [
+    "$\\displaystyle\\sum_{j=1}^{n} \\sum_{i=j}^{n} a_{i,j}$",
+    "$\\displaystyle\\sum_{j=1}^{n} \\sum_{i=1}^{j} a_{i,j}$",
+    "$\\displaystyle\\sum_{j=1}^{i} \\sum_{i=1}^{n} a_{i,j}$",
+    "$\\displaystyle\\sum_{j=1}^{n} \\sum_{i=1}^{n} a_{i,j}$"
+   ],
+   "ok": "A",
+   "calc": "Les couples vérifient $1 \\leq j \\leq i \\leq n$ : pour $j$ fixé, $i$ va de $j$ à $n$.",
+   "piege": "Garder les mêmes bornes en échangeant seulement les lettres.",
+   "coef": 1,
+   "tags": [
+    "Vecteurs et sommes"
+   ],
+   "duo": true
+  },
+  {
+   "t": "Quel est l'invariant de cette boucle, vrai au début de chaque tour d'indice `i` ?\n```python\ndef somme(t):\n    s = 0\n    for i in range(len(t)):\n        s = s + t[i]\n    return s\n```",
+   "p": [
+    "$s = \\sum_{k=0}^{i-1} t_k$",
+    "$s = \\sum_{k=0}^{i} t_k$",
+    "$s = \\sum_{k=1}^{i} t_k$",
+    "$s = t_i$"
+   ],
+   "ok": "A",
+   "calc": "Au début du tour `i`, on a déjà ajouté `t[0]` à `t[i - 1]` ; pour `i = 0`, la somme vide vaut $0$.",
+   "piege": "$\\sum_{k=0}^{i} t_k$ : c'est l'état à la fin du tour, pas au début.",
+   "coef": 1,
+   "tags": [
+    "Vecteurs et sommes"
+   ],
+   "duo": true
+  },
+  {
+   "t": "Que vaut la transposée de $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix}$ ?",
+   "p": [
+    "$\\begin{pmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \\end{pmatrix}$",
+    "$\\begin{pmatrix} 3 & 2 & 1 \\\\ 6 & 5 & 4 \\end{pmatrix}$",
+    "$\\begin{pmatrix} 4 & 5 & 6 \\\\ 1 & 2 & 3 \\end{pmatrix}$",
+    "$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\\\ 5 & 6 \\end{pmatrix}$"
+   ],
+   "ok": "A",
+   "calc": "Les lignes de $A$ deviennent les colonnes de $A^T$ : $(A^T)_{i,j} = A_{j,i}$.",
+   "piege": "La dernière : ranger les nombres dans l'ordre de lecture sur trois lignes.",
+   "coef": 1,
+   "tags": [
+    "Calcul matriciel"
+   ],
+   "duo": false
+  },
+  {
+   "t": "$A$ est de taille $2 \\times 3$ et $B$ de taille $3 \\times 4$. Le produit $AB$ :",
+   "p": [
+    "existe et est de taille $2 \\times 4$",
+    "existe et est de taille $3 \\times 3$",
+    "n'existe pas",
+    "existe et est de taille $4 \\times 2$"
+   ],
+   "ok": "A",
+   "calc": "Colonnes de $A$ = lignes de $B$ = $3$ ; le résultat garde les lignes de $A$ et les colonnes de $B$.",
+   "piege": "$3 \\times 3$ : garder les dimensions intérieures au lieu des extérieures.",
+   "coef": 1,
+   "tags": [
+    "Produit de matrices"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Avec $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$ et $B = \\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix}$, quel est le coefficient ligne 2, colonne 1 de $AB$ ?",
+   "p": [
+    "$43$",
+    "$31$",
+    "$50$",
+    "$15$"
+   ],
+   "ok": "A",
+   "calc": "Ligne 2 de $A$ fois colonne 1 de $B$ : $3 \\times 5 + 4 \\times 7 = 43$.",
+   "piege": "$31$ : c'est le coefficient de $BA$, l'ordre a été inversé.",
+   "coef": 1,
+   "tags": [
+    "Produit de matrices"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Pour deux matrices carrées $A$ et $B$ de même taille :",
+   "p": [
+    "$AB = BA$ toujours",
+    "$AB$ et $BA$ peuvent être différentes",
+    "$AB = BA$ dès qu'elles sont carrées",
+    "$BA$ n'existe pas"
+   ],
+   "ok": "B",
+   "calc": "Le produit n'est pas commutatif : avec l'exemple précédent, $AB \\neq BA$.",
+   "piege": "« Carrées donc commutent » : l'existence de $BA$ ne dit rien de son égalité avec $AB$.",
+   "coef": 1,
+   "tags": [
+    "Produit de matrices"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Quelle expression construit la matrice identité de taille `n` ?",
+   "p": [
+    "`[[1 if i == j else 0 for j in range(n)] for i in range(n)]`",
+    "`[[1] * n] * n`",
+    "`[[1 if i == j else 0 for i in range(n)]]`",
+    "`[[0] * n for i in range(n)]`"
+   ],
+   "ok": "A",
+   "calc": "Un $1$ sur la diagonale ($i = j$), des $0$ ailleurs, et une nouvelle liste par ligne.",
+   "piege": "`[[1] * n] * n` : que des $1$, et en plus la même ligne répétée.",
+   "coef": 1,
+   "tags": [
+    "Matrices en Python",
+    "Produit de matrices"
+   ],
+   "duo": false
+  },
+  {
+   "t": "$A$ est de taille $2 \\times 3$ et $B$ de taille $3 \\times 4$. Quelle est la taille de $(AB)^T$ ?",
+   "p": [
+    "$4 \\times 2$",
+    "$2 \\times 4$",
+    "$3 \\times 3$",
+    "$(AB)^T$ n'existe pas"
+   ],
+   "ok": "A",
+   "calc": "$AB$ est de taille $2 \\times 4$ ; la transposée échange lignes et colonnes : $4 \\times 2$.",
+   "piege": "$2 \\times 4$ : oublier de transposer à la fin.",
+   "coef": 1,
+   "tags": [
+    "Calcul matriciel",
+    "Produit de matrices"
+   ],
+   "duo": true
+  },
+  {
+   "t": "$A$ est de taille $2 \\times 3$ et $B$ de taille $3 \\times 4$. Combien de multiplications faut-il pour calculer $AB$ avec trois boucles ?",
+   "p": [
+    "$24$",
+    "$8$",
+    "$12$",
+    "$9$"
+   ],
+   "ok": "A",
+   "calc": "$AB$ a $2 \\times 4 = 8$ coefficients, chacun est une somme de $3$ produits : $8 \\times 3 = 24$.",
+   "piege": "$8$ : c'est le nombre de coefficients, pas de multiplications.",
+   "coef": 1,
+   "tags": [
+    "Produit de matrices"
+   ],
+   "duo": true
+  },
+  {
+   "t": "Que vaut $\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$ ?",
+   "p": [
+    "$\\begin{pmatrix} -1 \\\\ 2 \\end{pmatrix}$",
+    "$\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$",
+    "$\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$",
+    "$\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$"
+   ],
+   "ok": "A",
+   "calc": "$(0 \\times 2 - 1 \\times 1,\\; 1 \\times 2 + 0 \\times 1) = (-1, 2)$ : un quart de tour.",
+   "piege": "$(1, -2)$ : multiplier par la transposée, le quart de tour dans l'autre sens.",
+   "coef": 1,
+   "tags": [
+    "Produit de matrices"
+   ],
+   "duo": false
+  },
+  {
+   "t": "Que faut-il écrire à la place de `...` pour calculer le produit $C = AB$ ?\n```python\ndef produit(A, B):\n    n, p, q = len(A), len(B), len(B[0])\n    C = [[0] * q for i in range(n)]\n    for i in range(n):\n        for j in range(q):\n            for k in range(p):\n                C[i][j] = ...\n    return C\n```",
+   "p": [
+    "`C[i][j] + A[i][k] * B[k][j]`",
+    "`C[i][j] + A[k][i] * B[j][k]`",
+    "`A[i][k] * B[k][j]`",
+    "`C[i][j] + A[i][j] * B[i][j]`"
+   ],
+   "ok": "A",
+   "calc": "$c_{i,j} = \\sum_{k} a_{i,k} \\, b_{k,j}$ : on accumule sur $k$.",
+   "piege": "`A[i][k] * B[k][j]` sans `C[i][j] +` : on écrase la somme au lieu de l'accumuler.",
+   "coef": 1,
+   "tags": [
+    "Produit de matrices"
+   ],
+   "duo": false
+  }
+ ]
+}
